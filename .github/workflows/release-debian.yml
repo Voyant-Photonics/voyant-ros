@@ -181,7 +181,8 @@ jobs:
           if [ -f /etc/ros/rosdep/sources.list.d/10-debian.list ]; then
             sed -i '/debian.yaml/s/^/# /' /etc/ros/rosdep/sources.list.d/10-debian.list
           fi
-          rosdep update
+          # Kilted is end-of-life in rosdistro, and rosdep update skips EOL distros by default.
+          rosdep update --include-eol-distros
 
       - name: Install package build dependencies via rosdep
         run: |
